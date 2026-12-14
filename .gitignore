@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 __pycache__/
 *.py[cod]
 .venv/
@@ -10,3 +11,17 @@ env/
 
 dataset/
 archive (2)/
+=======
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+.vscode/
+*.log
+.DS_Store
+
+dataset/
+archive (2)/
+>>>>>>> 7d8d6cf91ed2ab59ba037e991e6df584be4f490c
