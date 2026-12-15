@@ -1,5 +1,6 @@
-flask
-tensorflow==2.21.0
+Flask
+tensorflow
 numpy
-pillow
+Pillow
 reportlab
+gunicorn
