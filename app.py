@@ -19,7 +19,7 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "model.h5")
+MODEL_PATH = os.path.join(BASE_DIR, "tomato_model.keras")
 CLASS_PATH = os.path.join(BASE_DIR, "class_names.json")
 DB_PATH = os.path.join(BASE_DIR, "predictions.db")
 
