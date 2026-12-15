@@ -2,185 +2,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Crop Disease Detection</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #f0f7ed;
-    color: #243b2a;
-}
-
-header {
-    background: #176b3a;
-    color: white;
-    padding: 22px;
-    text-align: center;
-}
-
-header h1 {
-    font-size: 30px;
-    margin-bottom: 8px;
-}
-
-header p {
-    color: #d9f5df;
-}
-
-nav {
-    background: #104d2c;
-    padding: 15px;
-    text-align: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 15px;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #b8f5c5;
-}
-
-.hero {
-    text-align: center;
-    padding: 45px 15px 25px;
-}
-
-.hero h2 {
-    color: #176b3a;
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    color: #607365;
-    line-height: 1.6;
-}
-
-.container {
-    max-width: 750px;
-    margin: 20px auto 50px;
-    padding: 30px;
-    background: white;
-    border-radius: 18px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
-}
-
-.container h2 {
-    text-align: center;
-    color: #176b3a;
-    margin-bottom: 25px;
-}
-
-label {
-    display: block;
-    font-weight: bold;
-    margin: 18px 0 10px;
-}
-
-select, input[type="file"] {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #cbdccf;
-    border-radius: 8px;
-    background: #f9fcf8;
-}
-
-.upload-box {
-    border: 2px dashed #58a875;
-    background: #f4faf4;
-    padding: 30px 15px;
-    text-align: center;
-    border-radius: 12px;
-}
-
-.upload-box p {
-    margin-bottom: 15px;
-    color: #50705a;
-}
-
-#preview {
-    display: none;
-    max-width: 100%;
-    max-height: 280px;
-    margin: 20px auto 0;
-    border-radius: 12px;
-}
-
-button {
-    width: 100%;
-    background: #208348;
-    color: white;
-    border: none;
-    padding: 15px;
-    margin-top: 25px;
-    border-radius: 9px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    background: #125d32;
-}
-
-#result {
-    display: none;
-    margin-top: 25px;
-    padding: 20px;
-    border-radius: 10px;
-    background: #eff8ee;
-    border-left: 5px solid #208348;
-    line-height: 1.7;
-}
-
-#downloadBtn {
-    background: #176b3a;
-    display: none;
-}
-
-#downloadBtn:hover {
-    background: #104d2c;
-}
-
-footer {
-    background: #104d2c;
-    color: white;
-    text-align: center;
-    padding: 20px;
-}
-
-@media(max-width:600px) {
-    header h1 {
-        font-size: 23px;
-    }
-
-    nav a {
-        display: inline-block;
-        margin: 7px;
-    }
-
-    .container {
-        margin: 15px;
-        padding: 20px;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
 <header>
@@ -189,21 +15,18 @@ footer {
 </header>
 
 <nav>
-    <a href="#home">Home</a>
+    <a href="/">Home</a>
     <a href="#detect">Detect Disease</a>
     <a href="/history_page">Prediction History</a>
     <a href="#about">About</a>
 </nav>
 
-<section class="hero" id="home">
+<section class="hero">
     <h2>Protect Your Crops 🌱</h2>
-    <p>
-        Upload a leaf image and use our crop disease
-        detection system to help identify plant diseases.
-    </p>
+    <p>Upload a leaf image and identify possible crop diseases using AI.</p>
 </section>
 
-<div class="container" id="detect">
+<main class="container" id="detect">
 
     <h2>🔍 Detect Crop Disease</h2>
 
@@ -219,19 +42,15 @@ footer {
         <option value="Other">Other</option>
     </select>
 
-    <label>Upload Leaf Image</label>
+    <label for="imageInput">Upload Leaf Image</label>
 
     <div class="upload-box">
         <p>📸 Choose a clear image of your crop leaf</p>
-
-        <input type="file"
-               id="imageInput"
-               accept="image/*">
-
-        <img id="preview" alt="Leaf image preview">
+        <input type="file" id="imageInput" accept="image/*">
+        <img id="preview" alt="Leaf preview">
     </div>
 
-    <button onclick="analyzeImage()">
+    <button id="analyzeBtn" onclick="analyzeImage()">
         Analyze Crop Image
     </button>
 
@@ -241,14 +60,13 @@ footer {
         📄 Download Prediction Report (PDF)
     </button>
 
-</div>
+</main>
 
 <section class="hero" id="about">
     <h2>About Our Project</h2>
     <p>
-        Crop Disease Detection aims to support farmers
-        by identifying crop health problems using
-        image processing and machine learning.
+        Our project uses machine learning and image processing
+        to help identify crop diseases at an early stage.
     </p>
 </section>
 
@@ -258,16 +76,13 @@ footer {
 </footer>
 
 <script>
-
 const imageInput = document.getElementById("imageInput");
 const preview = document.getElementById("preview");
 
 imageInput.addEventListener("change", function() {
-
     const file = this.files[0];
 
     if (file) {
-
         if (!file.type.startsWith("image/")) {
             alert("Please select a valid image!");
             this.value = "";
@@ -284,9 +99,10 @@ async function analyzeImage() {
     const crop = document.getElementById("crop").value;
     const image = imageInput.files[0];
     const result = document.getElementById("result");
+    const button = document.getElementById("analyzeBtn");
     const downloadBtn = document.getElementById("downloadBtn");
 
-    if (crop === "") {
+    if (!crop) {
         alert("Please select a crop!");
         return;
     }
@@ -298,43 +114,49 @@ async function analyzeImage() {
 
     result.style.display = "block";
     downloadBtn.style.display = "none";
-
     result.innerHTML = "🌿 Analyzing image... Please wait.";
+
+    button.disabled = true;
 
     const formData = new FormData();
     formData.append("file", image);
     formData.append("crop", crop);
 
     try {
-
         const response = await fetch("/predict", {
             method: "POST",
             body: formData
         });
 
-        const prediction = await response.text();
+        const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(prediction);
+            throw new Error(data.error || "Prediction failed.");
         }
 
-        result.innerHTML = prediction;
+        result.innerHTML = `
+            <h3>🌱 Prediction Result</h3>
+            <p><b>Selected Crop:</b> ${data.crop}</p>
+            <p><b>Disease:</b> ${data.disease}</p>
+            <p><b>Confidence:</b> ${data.confidence}%</p>
+            <p><b>Description:</b> ${data.description}</p>
+            <p><b>Symptoms:</b> ${data.symptoms}</p>
+            <p><b>Management:</b> ${data.treatment}</p>
+            <p><b>Date:</b> ${data.date}</p>
+        `;
+
         downloadBtn.style.display = "block";
 
     } catch (error) {
-
-        result.innerHTML = `
-            <h3>❌ Error</h3>
-            <p>${error.message}</p>
-        `;
-
+        result.innerHTML = `<h3>❌ Error</h3><p>${error.message}</p>`;
+    } finally {
+        button.disabled = false;
     }
 }
 
 function downloadReport() {
     window.location.href = "/download_report";
 }
-
 </script>
 
 </body>

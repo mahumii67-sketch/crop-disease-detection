@@ -1,10 +1,5 @@
-<<<<<<< HEAD
 flask
-tensorflow
+tensorflow==2.21.0
 numpy
-=======
-flask
-tensorflow
-numpy
->>>>>>> 7d8d6cf91ed2ab59ba037e991e6df584be4f490c
 pillow
+reportlab

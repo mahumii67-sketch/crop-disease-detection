@@ -1,130 +1,56 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prediction History</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f0f7f0;
-            padding: 30px;
-        }
-
-        h1 {
-            text-align: center;
-            color: #236b35;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-            margin-top: 25px;
-        }
-
-        th, td {
-            padding: 15px;
-            border: 1px solid #ddd;
-            text-align: center;
-        }
-
-        th {
-            background: #287a3d;
-            color: white;
-        }
-
-        tr:nth-child(even) {
-            background: #eaf5ea;
-        }
-
-        a, button {
-            display: inline-block;
-            margin: 20px 5px;
-            padding: 12px 20px;
-            background: #287a3d;
-            color: white;
-            text-decoration: none;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .buttons {
-            text-align: center;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-    <h1>🌿 Prediction History</h1>
+<header>
+    <h1>📋 Prediction History</h1>
+    <p>Previous Crop Disease Predictions</p>
+</header>
 
-    <table>
-        <thead>
+<nav>
+    <a href="/">Home</a>
+    <a href="/history_page">Prediction History</a>
+</nav>
+
+<div class="container">
+    <h2>Previous Predictions</h2>
+
+    {% if records %}
+    <div style="overflow-x:auto;">
+        <table border="1" cellpadding="10" cellspacing="0"
+               style="width:100%; border-collapse:collapse;">
             <tr>
-                <th>S.No</th>
                 <th>Crop</th>
                 <th>Disease</th>
                 <th>Confidence</th>
                 <th>Date</th>
             </tr>
-        </thead>
 
-        <tbody id="historyTable"></tbody>
-    </table>
-
-    <div class="buttons">
-        <a href="/">Back to Home</a>
-        <button onclick="clearHistory()">Clear History</button>
+            {% for record in records %}
+            <tr>
+                <td>{{ record[0] }}</td>
+                <td>{{ record[1] }}</td>
+                <td>{{ "%.2f"|format(record[2]) }}%</td>
+                <td>{{ record[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
     </div>
+    {% else %}
+    <p>No prediction history available.</p>
+    {% endif %}
 
-    <script>
-        async function loadHistory() {
-            const response = await fetch("/history");
-            const data = await response.json();
-
-            const table = document.getElementById("historyTable");
-            table.innerHTML = "";
-
-            if (data.length === 0) {
-                table.innerHTML =
-                    '<tr><td colspan="5">No prediction history found.</td></tr>';
-                return;
-            }
-
-            data.forEach((item, index) => {
-                const row = document.createElement("tr");
-
-                [
-                    index + 1,
-                    item.crop,
-                    item.disease.replace("Tomato___", ""),
-                    item.confidence,
-                    item.date
-                ].forEach(value => {
-                    const cell = document.createElement("td");
-                    cell.textContent = value;
-                    row.appendChild(cell);
-                });
-
-                table.appendChild(row);
-            });
-        }
-
-        async function clearHistory() {
-            if (confirm("Are you sure you want to clear history?")) {
-                await fetch("/clear_history", {
-                    method: "POST"
-                });
-
-                loadHistory();
-            }
-        }
-
-        loadHistory();
-    </script>
+    <button onclick="window.location.href='/'">
+        Back to Home
+    </button>
+</div>
 
 </body>
 </html>

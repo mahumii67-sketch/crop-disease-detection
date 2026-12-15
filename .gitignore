@@ -1,27 +1,31 @@
-<<<<<<< HEAD
+# Python cache files
 __pycache__/
 *.py[cod]
-.venv/
-venv/
-env/
-.env
-.vscode/
-*.log
-.DS_Store
+*$py.class
 
-dataset/
-archive (2)/
-=======
-__pycache__/
-*.py[cod]
-.venv/
+# Virtual environment
 venv/
+.venv/
 env/
-.env
-.vscode/
-*.log
-.DS_Store
 
+# Dataset files
 dataset/
+dataset.zip
+
+# Temporary files
+*.log
+*.tmp
+
+# Environment variables
+.env
+
+# VS Code settings
+.vscode/
+
+# Jupyter files
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
 archive (2)/
->>>>>>> 7d8d6cf91ed2ab59ba037e991e6df584be4f490c
